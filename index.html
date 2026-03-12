@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pearl - AI Image Enhancement</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="blob shape-1"></div>
+    <div class="blob shape-2"></div>
+    <div class="blob shape-3"></div>
+
+    <div class="container glass-panel">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h1>Pearl</h1>
+            </div>
+            <p class="subtitle">Breathe new life into your photos with AI</p>
+        </header>
+
+        <main>
+            <div class="workspace">
+                <!-- Upload Area -->
+                <div class="panel upload-panel" id="uploadPanel">
+                    <div class="drop-zone" id="dropZone">
+                        <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                        <span class="drop-text">Drag & Drop an image here</span>
+                        <span class="drop-subtext">or click to browse</span>
+                        <input type="file" id="fileInput" accept="image/jpeg, image/png, image/webp" hidden>
+                    </div>
+                </div>
+
+                <!-- Settings / Actions Area (Appears after upload) -->
+                <div class="panel action-panel hidden" id="actionPanel">
+                    <div class="control-group">
+                        <label>Enhancement Type</label>
+                        <select id="enhanceType" class="glass-input">
+                            <option value="auto">Auto Restore (Color + Detail)</option>
+                            <option value="upscale">Upscale Only (2x)</option>
+                            <option value="color">Color Enhance</option>
+                        </select>
+                    </div>
+                    
+                    <button id="processBtn" class="btn btn-primary">
+                        <span>Enhance Image</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">Start Over</button>
+                </div>
+
+                <!-- Preview Area -->
+                <div class="panel preview-panel hidden" id="previewPanel">
+                    <div class="image-comparison" id="comparisonContainer">
+                        <div class="image-wrapper before-wrapper">
+                            <img id="previewImage" alt="Original Image">
+                            <span class="badge badge-before">Original</span>
+                        </div>
+                        <div class="image-wrapper after-wrapper hidden" id="resultWrapper">
+                            <img id="resultImage" alt="Enhanced Image">
+                            <span class="badge badge-after">Enhanced</span>
+                            
+                            <!-- Download Overlay -->
+                            <div class="overlay-actions">
+                                <a id="downloadBtn" href="#" download="enhanced_image.jpg" class="btn btn-action">
+                                    <i class="fa-solid fa-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Overlay -->
+            <div class="loading-overlay hidden" id="loadingOverlay">
+                <div class="loader">
+                    <div class="circle circle-1"></div>
+                    <div class="circle circle-2"></div>
+                    <div class="circle circle-3"></div>
+                </div>
+                <p>Applying AI magic...</p>
+            </div>
+            
+            <!-- Notification Toast -->
+            <div class="toast hidden" id="toast"></div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
